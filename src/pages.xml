@@ -1,0 +1,17 @@
+<b:section id='page_list_top' name='Laju - Menu Halaman' maxwidgets='1' showaddelement='no'>
+  <b:widget id='PageList1' title='Halaman' type='PageList' locked='false' visible='true' version='2' mobile='yes'>
+    <b:widget-settings>
+      <b:widget-setting name='homeTitle'>Beranda</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+      <div class='page-links'>
+        <b:loop values='data:links' var='link'>
+          <a expr:href='data:link.href'>
+            <b:class cond='data:link.isCurrentPage' name='current'/>
+            <data:link.title/>
+          </a>
+        </b:loop>
+      </div>
+    </b:includable>
+  </b:widget>
+</b:section>

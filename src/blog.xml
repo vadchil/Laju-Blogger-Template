@@ -1,0 +1,42 @@
+<b:section class='main' id='page_body' name='Laju - Produk dari postingan' maxwidgets='1' showaddelement='no'>
+  <b:widget id='Blog1' locked='true' title='Postingan Blog' type='Blog' visible='true' version='2' mobile='yes'>
+    <b:includable id='main' var='this'>
+      <b:if cond='data:view.isError'>
+        <div class='page-copy wrap'><h2>Halaman tidak ditemukan</h2><a expr:href='data:blog.homepageUrl'>Kembali ke beranda</a></div>
+      <b:elseif cond='data:view.isPage'/>
+        <b:loop values='data:posts' var='post'>
+          <article class='page-copy wrap'>
+            <h1><data:post.title/></h1>
+            <div class='page-text'><data:post.body/></div>
+          </article>
+        </b:loop>
+      <b:else/>
+        <div id='lajuEntries' class='wrap'>
+          <b:loop values='data:posts' var='post'>
+            <article class='laju-entry' expr:data-id='data:post.id'>
+              <b:if cond='data:post.featuredImage'>
+                <b:attr name='data-image' expr:value='data:post.featuredImage'/>
+                <a expr:href='data:post.url' class='entry-image'><img expr:src='data:post.featuredImage' expr:alt='data:post.title' loading='lazy'/></a>
+              </b:if>
+              <h2><a class='laju-name' expr:href='data:post.url'><data:post.title/></a></h2>
+              <b:loop values='data:post.labels' var='label'>
+                <span class='laju-label'><data:label.name/></span>
+              </b:loop>
+              <b:if cond='data:view.isPost'>
+                <div class='laju-copy'><data:post.body/></div>
+              <b:else/>
+                <template class='laju-copy'><data:post.body/></template>
+              </b:if>
+            </article>
+          </b:loop>
+        </div>
+        <b:if cond='data:view.isMultipleItems'>
+          <div class='wrap' id='pager'>
+            <b:if cond='data:newerPageUrl'><a rel='prev' expr:href='data:newerPageUrl'>← Lebih baru</a></b:if>
+            <b:if cond='data:olderPageUrl'><a rel='next' expr:href='data:olderPageUrl'>Lebih lama →</a></b:if>
+          </div>
+        </b:if>
+      </b:if>
+    </b:includable>
+  </b:widget>
+</b:section>

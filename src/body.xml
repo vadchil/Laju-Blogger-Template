@@ -1,0 +1,26 @@
+<body>
+  <div id='beranda'></div>
+  %%SETTINGS%%
+  <div id='lajuStore' expr:data-home='data:blog.homepageUrl'>
+    <b:if cond='data:view.isPage'>
+      <b:attr name='data-view' value='page'/>
+    <b:elseif cond='data:view.isPost'/>
+      <b:attr name='data-view' value='post'/>
+    <b:elseif cond='data:view.isHomepage'/>
+      <b:attr name='data-view' value='home'/>
+    <b:elseif cond='data:view.isError'/>
+      <b:attr name='data-view' value='error'/>
+    <b:else/>
+      <b:attr name='data-view' value='list'/>
+    </b:if>
+    %%LAYOUT%%
+  </div>
+  <b:if cond='not data:view.isLayoutMode'>
+    <script type='text/javascript' id='laju-script'>
+//<![CDATA[
+%%JS%%
+//]]>
+    </script>
+  </b:if>
+</body>
+</html>

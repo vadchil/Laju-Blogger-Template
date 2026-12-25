@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Laju • Buat produk Laju</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f5f5f3;
+        color: #181818;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      main {
+        width: min(92%, 800px);
+        margin: 42px auto;
+      }
+      h1 {
+        font-size: clamp(30px, 6vw, 50px);
+        letter-spacing: -0.055em;
+        line-height: 1.12;
+        margin: 8px 0;
+      }
+      .brand {
+        color: #b93614;
+        font-size: 14px;
+        font-weight: bold;
+        letter-spacing: 0.12em;
+      }
+      p {
+        color: #555;
+      }
+      form {
+        margin: 25px 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 17px;
+      }
+      label {
+        font-weight: 600;
+        font-size: 14px;
+        min-width: 0;
+      }
+      input,
+      textarea,
+      button {
+        display: block;
+        width: 100%;
+        border-radius: 12px;
+        border: 1px solid #858583;
+        padding: 11px 14px;
+        margin-top: 6px;
+        font: 400 16px/1.4 system-ui;
+      }
+      input,
+      textarea {
+        background: #ffffff;
+        color: #181818;
+      }
+      input::placeholder,
+      textarea::placeholder {
+        color: #5e5e5c;
+        opacity: 1;
+      }
+      input:focus-visible,
+      textarea:focus-visible,
+      button:focus-visible {
+        outline: 3px solid #186bc4;
+        outline-offset: 2px;
+      }
+      .wide {
+        grid-column: 1/-1;
+      }
+      button {
+        background: #171717;
+        color: white;
+        font-weight: bold;
+        border: none;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #b93614;
+      }
+      #result {
+        min-height: 210px;
+        font: 14px/1.6 monospace;
+      }
+      #status {
+        display: block;
+        margin: 10px 0;
+      }
+      @media (max-width: 540px) {
+        form {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="brand">LAJU / BLOGGER</div>
+      <h1>Buat produk Laju</h1>
+      <p>
+        Unggah foto ke Blogger terlebih dahulu. Salin alamat gambarnya, lalu lengkapi data di bawah.
+        Semua isian diproses di perangkatmu.
+      </p>
+      <form id="form">
+        <label class="wide"
+          >Nama sepatu<input name="product" required maxlength="80" placeholder="Aero Shift"
+        /></label>
+        <label class="wide"
+          >URL foto HTTPS<input
+            name="photo"
+            required
+            type="url"
+            placeholder="https://blogger.googleusercontent.com/…"
+        /></label>
+        <label
+          >Harga jual (Rp)<input
+            type="number"
+            required
+            min="1"
+            max="999999999"
+            name="price"
+            placeholder="899000"
+        /></label>
+        <label
+          >Harga sebelum diskon (opsional)<input
+            type="number"
+            name="old"
+            min="1"
+            max="999999999"
+            placeholder="999000"
+        /></label>
+        <label
+          >Kategori<input name="category" required maxlength="22" placeholder="Running"
+        /></label>
+        <label>Warna<input name="color" required maxlength="45" placeholder="Flame Red" /></label>
+        <label
+          >Ukuran EU, pisahkan dengan koma<input
+            name="sizes"
+            required
+            placeholder="38, 39, 40, 41, 42"
+        /></label>
+        <label
+          >Lencana jika tanpa diskon (opsional)<input
+            name="badge"
+            maxlength="12"
+            placeholder="Baru"
+        /></label>
+        <label class="wide"
+          >Deskripsi singkat<textarea name="desc" required rows="3" maxlength="350"></textarea>
+        </label>
+        <button class="wide">Buat kode HTML</button>
+      </form>
+      <section hidden id="output">
+        <h2>Siap ditempel di Blogger</h2>
+        <p>
+          Isi judul postingan dengan <strong id="title"></strong>. Di editor postingan Blogger, pilih tampilan HTML. Tempel kode ini sebagai isi postingan dan publikasikan. Label opsional.</p>
+        <textarea readonly id="result" aria-label="Kode postingan"></textarea
+        ><button id="copy">Salin kode</button><span id="status" role="status"></span>
+      </section>
+    </main>
+    <script>
+      const form = document.querySelector('form'),
+        out = document.querySelector('#output'),
+        result = document.querySelector('#result');
+      form.oninput = () => {
+        out.hidden = true;
+        document.querySelector('#status').textContent = '';
+      };
+      form.onsubmit = (event) => {
+        event.preventDefault();
+        const f = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, v.trim()]));
+        if (!f.product || !f.category || !f.color || !f.desc) return alert('Lengkapi kolom wajib.');
+        if (new URL(f.photo).protocol !== 'https:') return alert('Gunakan tautan foto HTTPS.');
+        if (f.old && Number(f.old) <= Number(f.price))
+          return alert('Harga sebelum diskon harus lebih tinggi dari harga jual.');
+        const sizes = [
+          ...new Set(
+            f.sizes
+              .split(',')
+              .map((s) => s.trim())
+              .filter(Boolean),
+          ),
+        ];
+        if (!sizes.length || sizes.some((s) => !/^\d{1,2}(\.5)?$/.test(s)))
+          return alert('Gunakan format ukuran seperti 39, 40, 40.5');
+        const block = document.createElement('div');
+        block.className = 'laju-product';
+        Object.assign(block.dataset, {
+          name: f.product,
+          price: Number(f.price),
+          old: Number(f.old),
+          category: f.category,
+          color: f.color,
+          sizes: sizes.join(','),
+          badge: f.badge,
+        });
+        const image = document.createElement('img'),
+          description = document.createElement('p');
+        image.setAttribute('src', f.photo);
+        image.alt = f.product + ' ' + f.color;
+        description.textContent = f.desc;
+        block.append('\n  ', image, '\n  ', description, '\n');
+        result.value = block.outerHTML;
+        document.querySelector('#title').textContent = f.product;
+        out.hidden = false;
+        out.scrollIntoView({ behavior: 'smooth' });
+      };
+      document.querySelector('#copy').onclick = async () => {
+        const status = document.querySelector('#status');
+        try {
+          await navigator.clipboard.writeText(result.value);
+          status.textContent = 'Kode sudah disalin.';
+        } catch {
+          result.focus();
+          result.select();
+          status.textContent = 'Tekan Ctrl+C atau pilih Salin.';
+        }
+      };
+    </script>
+  </body>
+</html>

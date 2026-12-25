@@ -1,0 +1,304 @@
+/* Keep layout controls available in Blogger. Only the public view gets this stylesheet. */
+body:not(#layout) {
+  margin: 0;
+  padding: 0;
+  background: white;
+  color: #141414;
+  overflow-x: hidden;
+}
+#lajuconfig,
+#Header1,
+#Attribution1,
+#BlogSearch1,
+#lajuproducts,
+#HTML84,
+#HTML85,
+#HTML86,
+#HTML87,
+#HTML88,
+#FeaturedPost1,
+#PopularPosts1,
+.centered-top-container,
+#navbar-iframe {
+  display: none !important;
+}
+#lajuStore {
+  container-type: inline-size;
+  width: 100%;
+  margin: auto;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+#lajuStore .laju-main {
+  flex: 1;
+}
+#lajuStore .shoe.missing {
+  display: grid;
+  place-items: center;
+  background: #eee;
+  color: #555;
+  font-size: 15px;
+  letter-spacing: 0;
+  border-radius: 12px;
+}
+#lajuStore .intro p {
+  margin: 0;
+}
+#lajuStore .main-btn {
+  color: #fff;
+}
+#lajuStore .menu {
+  position: static;
+}
+#lajuStore .brand {
+  flex-shrink: 1;
+  font-size: clamp(24px, 3.1cqw, 35px);
+}
+#lajuStore .brand span {
+  max-width: 19cqw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#lajuStore .tools {
+  flex: none;
+}
+#lajuStore .bottom {
+  padding: 24px 0;
+}
+#lajuStore .main-btn svg {
+  fill: none;
+}
+#lajuStore .tile .shoe.missing:after {
+  display: none;
+}
+#lajuStore dialog {
+  box-sizing: border-box;
+}
+#lajuStore dialog:not([open]) {
+  display: none;
+}
+#lajuStore dialog[open] {
+  display: block;
+}
+#lajuStore .intro .eyebrow {
+  line-height: 1.5;
+}
+#lajuStore .bar {
+  height: 80px;
+  gap: 20px;
+}
+#lajuStore #page_body,
+#lajuStore #Blog1,
+#lajuStore #PageList1,
+#lajuStore #page_list_top {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  font: inherit;
+  color: inherit;
+}
+#lajuStore #page_body,
+#lajuStore #Blog1 {
+  width: 100%;
+  min-height: 0;
+}
+#lajuStore nav {
+  flex: 1;
+  min-width: 0;
+  justify-content: center;
+  overflow: hidden;
+  padding: 13px 0;
+}
+#lajuStore .page-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.4cqw, 40px);
+  white-space: nowrap;
+}
+#lajuStore #page_list_top {
+  min-width: max-content;
+}
+#lajuStore nav a {
+  color: #202020;
+  font-weight: 550;
+}
+#lajuStore nav a:hover {
+  color: #ca3414;
+}
+#lajuStore .blog-search {
+  display: flex;
+  align-items: center;
+  border-radius: 100px;
+  background: #f3f3f3;
+  border: 1px solid var(--control);
+  min-height: 40px;
+  margin: 0;
+  width: clamp(150px, 15cqw, 235px);
+  padding: 0 6px 0 15px;
+  box-sizing: border-box;
+}
+#lajuStore .blog-search:focus-within {
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px var(--red);
+}
+#lajuStore .blog-search input[type='search'] {
+  min-width: 0;
+  min-height: 0;
+  box-shadow: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 14px;
+  outline: 0;
+  border-radius: 0;
+}
+#lajuStore .blog-search button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 38px;
+}
+#lajuStore .blog-search button svg {
+  width: 19px;
+}
+#lajuStore .tools [data-action='search'] {
+  display: none;
+}
+#lajuStore .mobile-search .blog-search {
+  width: 100%;
+  margin-bottom: 18px;
+  min-height: 48px;
+}
+#lajuStore .mobile-search input[type='search'] {
+  font-size: 16px;
+}
+#lajuStore .page-copy {
+  max-width: 820px;
+  padding: 54px 0 80px;
+  font-size: 17px;
+}
+#lajuStore .page-copy h1 {
+  font-size: clamp(36px, 4.4cqw, 64px);
+  letter-spacing: -0.05em;
+  margin: 0 0 24px;
+  padding: 0;
+}
+#lajuStore .page-copy h1:after {
+  content: none;
+}
+#lajuStore .page-text {
+  line-height: 1.8;
+  overflow: auto;
+}
+#lajuStore .page-text p,
+#lajuStore .page-text h2,
+#lajuStore .page-text h3 {
+  margin: 1em 0;
+}
+#lajuStore .page-text a,
+#lajuStore .page-copy > a {
+  text-decoration: underline;
+}
+#lajuStore .page-text a:hover,
+#lajuStore .page-copy > a:hover {
+  color: #c93615;
+}
+#lajuStore .page-text img {
+  height: auto;
+}
+#lajuStore .post-link {
+  display: inline-block;
+  margin-top: 20px;
+}
+#lajuStore #lajuEntries {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  gap: 22px;
+  padding: 24px 0;
+}
+#lajuStore #lajuEntries h2 {
+  font-size: 22px;
+}
+#lajuStore .laju-label {
+  margin-right: 10px;
+}
+#lajuStore .entry-image img {
+  height: auto;
+  max-height: 350px;
+  object-fit: contain;
+}
+#lajuStore .bar .tools {
+  gap: 9px;
+}
+#lajuStore #wa-checkout {
+  background: #106b40;
+}
+#lajuStore #storage-notice {
+  background: #fdf1df;
+  color: #442c0a;
+  padding: 12px;
+}
+#lajuStore.compact-menu nav {
+  display: none;
+}
+#lajuStore.compact-menu .bar .menu {
+  display: flex !important;
+}
+#lajuStore.compact-menu .tools {
+  margin-left: auto;
+}
+#lajubanner .widget,
+#lajuafter .widget {
+  background: white;
+  padding: 14px 5%;
+  box-sizing: border-box;
+}
+#lajubanner img,
+#lajuafter img {
+  max-width: 100%;
+  height: auto;
+}
+body.laju-locked {
+  overflow: hidden;
+}
+@container (max-width: 1000px) {
+  #lajuStore .tools .blog-search {
+    display: none;
+  }
+  #lajuStore .tools [data-action='search'] {
+    display: flex;
+  }
+}
+@container (max-width: 800px) {
+  #lajuStore .bar {
+    gap: 4px;
+    height: 66px;
+  }
+  #lajuStore .bar .tools {
+    gap: 3px;
+  }
+  #lajuStore .brand span {
+    max-width: 27cqw;
+  }
+  #lajuStore .brand {
+    margin-left: 4px;
+  }
+  #lajuStore .page-copy {
+    padding: 30px 0;
+  }
+}
+@container (max-width: 380px) {
+  #lajuStore .bar .tools {
+    gap: 0;
+  }
+  #lajuStore .brand span {
+    max-width: 24cqw;
+  }
+}

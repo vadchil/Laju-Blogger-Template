@@ -1,0 +1,20 @@
+<b:section id='lajuconfig' name='Laju - Pengaturan toko' showaddelement='no'>
+  <b:widget id='HTML81' type='HTML' title='Laju - Nama toko' locked='false' visible='true' version='2' mobile='yes'>
+    <b:widget-settings>
+      <b:widget-setting name='content'>Laju</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'><div class='widget-content laju-value-81'><data:content/></div></b:includable>
+  </b:widget>
+  <b:widget id='HTML82' type='HTML' title='Laju - Nomor WhatsApp' locked='false' visible='true' version='2' mobile='yes'>
+    <b:widget-settings>
+      <b:widget-setting name='content'>Belum diatur</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'><div class='widget-content laju-value-82'><data:content/></div></b:includable>
+  </b:widget>
+  <b:widget id='HTML83' type='HTML' title='Laju - Judul katalog' locked='false' visible='true' version='2' mobile='yes'>
+    <b:widget-settings>
+      <b:widget-setting name='content'>Koleksi Sepatu</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'><div class='widget-content laju-value-83'><data:content/></div></b:includable>
+  </b:widget>
+</b:section>

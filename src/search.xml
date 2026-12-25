@@ -1,0 +1,4 @@
+<form class='blog-search' role='search' method='get' expr:action='data:blog.searchUrl'>
+  <input aria-label='Cari produk di semua postingan' autocomplete='off' type='search' name='q' required='required' placeholder='Cari sepatu…' expr:value='data:view.isSearch ? data:view.search.query.escaped : &quot;&quot;'/>
+  <button type='submit' aria-label='Cari'><i data-icon='search'></i></button>
+</form>

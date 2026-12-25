@@ -1,0 +1,10 @@
+body#layout #lajuStore, body#layout #lajuStore .bar, body#layout #lajuStore nav {
+ display:block!important; width:auto!important; height:auto!important; max-width:none!important;
+}
+body#layout #lajuconfig,body#layout #page_list_top,body#layout #page_body,
+body#layout #lajubanner,body#layout #lajuafter {
+ display:block!important; border:1px dashed #fc5427; margin:12px; padding:12px; min-height:48px;
+}
+body#layout #lajuStore .tools,body#layout #lajuStore .brand,body#layout #lajuStore .menu,
+body#layout #lajuStore footer,body#layout #lajuStore dialog,body#layout #storage-notice,
+body#layout #lajuStore #showcase,body#layout #lajuStore #koleksi,body#layout #lajuStore #single {display:none!important}
