@@ -39,6 +39,15 @@ def demo():
         <template class="laju-copy">{'<br>'.join(map(escape,rows))}</template></article>'''
     html=frame('home','<div class="wrap" id="lajuEntries">'+posts+'</div>','?',preview=True,
         pages=[('Beranda','?'),('Tentang Laju','?page=tentang'),('Panduan Ukuran','?page=ukuran'),('Cara Pesan','?page=pesan')])
+    metadata = """<meta name="description" content="Coba tema toko online Laju untuk Blogger. Jelajahi katalog sepatu, pilih ukuran dan lihat draf pesanan WhatsApp."/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:locale" content="id_ID"/>
+    <meta property="og:title" content="Laju · Tema toko online untuk Blogger"/>
+    <meta property="og:description" content="Dari postingan Blogger ke katalog sepatu dengan keranjang dan draf pesanan WhatsApp."/>
+    <meta property="og:image" content="https://vadchil.github.io/Laju-Blogger-Template/images/katalog.png"/>
+    <meta property="og:image:alt" content="Katalog sepatu Laju dengan Aero Shift dan empat produk contoh"/>
+    <meta name="twitter:card" content="summary_large_image"/>"""
+    html=html.replace('<title>Laju • Toko sepatu</title>', '<title>Laju · Demo tema toko online untuk Blogger</title>'+metadata)
     html=html.replace('</head>','<style>#lajuStore{--shoes:url(data:image/webp;base64,'+data('sepatu.webp')+')}</style></head>')
     html=html.replace('<script>','<script>'+read('src/preview.js')+'</script><script>',1)
     with (ROOT/'docs/index.html').open('w',encoding='utf-8',newline='\n') as f:

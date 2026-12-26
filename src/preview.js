@@ -41,6 +41,21 @@
         el.remove();
     }
   }
+  if (Object.hasOwn(copy, page)) {
+    document.title = copy[page][0] + ' · Laju';
+    if (page === 'tentang' && location.protocol !== 'file:') {
+      const link = document.createElement('a');
+      link.href = 'produk.html';
+      link.textContent = 'Buat postingan produk untuk Blogger';
+      link.style.textDecoration = 'underline';
+      root.querySelector('.page-text').append(link);
+    }
+  } else if (id !== null) {
+    const product = entries.querySelector('.laju-name');
+    document.title = (product ? product.textContent : 'Produk tidak ditemukan') + ' · Laju';
+  } else if (q) {
+    document.title = 'Pencarian “' + q + '” · Laju';
+  }
   for (const link of root.querySelectorAll('nav a')) {
     link.classList.toggle('current', link.getAttribute('href') === (location.search || '?'));
   }

@@ -1,13 +1,18 @@
 # Laju Blogger Template
 
-Template Blogger e-commerce dan katalog toko online gratis berbahasa Indonesia, dikembangkan dari basis tema Contempo 1.3.3. Setiap postingan Blogger otomatis dibaca sebagai produk lengkap dengan harga, diskon, pilihan ukuran, keranjang belanja, daftar favorit, dan checkout langsung ke WhatsApp.
+Laju mengubah postingan Blogger menjadi katalog toko online. Tulis harga, warna, dan ukuran di postingan. Pembeli bisa menyimpan produk favorit, memilih ukuran, dan menyiapkan pesanan lewat WhatsApp. Tema ini dikembangkan dari Contempo 1.3.3.
 
-Cocok untuk toko sepatu, katalog produk UMKM, atau toko online ringan berbasis Blogspot yang tidak memerlukan server backend atau database terpisah.
+**[Coba katalog](https://vadchil.github.io/Laju-Blogger-Template/)** · [Buat postingan produk](https://vadchil.github.io/Laju-Blogger-Template/produk.html) · [Lihat di Blogger](https://satriamahirseo.blogspot.com/) · [Buka tema XML](Laju-Posts.xml)
 
-- **Live Demo (Blogger):** [https://satriamahirseo.blogspot.com/](https://satriamahirseo.blogspot.com/)
-- **Berkas Tema Siap Pasang:** [`Laju-Posts.xml`](Laju-Posts.xml)
-- **Demo Offline Statis:** [`docs/index.html`](docs/index.html)
-- **Generator HTML Postingan Produk:** [`docs/produk.html`](docs/produk.html)
+[![Katalog Laju di desktop dengan produk unggulan Aero Shift dan empat model sepatu](docs/images/katalog.png)](https://vadchil.github.io/Laju-Blogger-Template/)
+
+| Katalog di ponsel | Pilihan ukuran | Keranjang dan subtotal |
+| --- | --- | --- |
+| ![Koleksi Lifestyle di layar ponsel](docs/images/ponsel.png) | ![Teras Low dengan ukuran EU 40 terpilih](docs/images/produk.png) | ![Ringkasan dua produk dan draf pesan](docs/images/keranjang.png) |
+
+**Coba alur belanja** dengan membuka [Teras Low](https://vadchil.github.io/Laju-Blogger-Template/?post=1), memilih ukuran EU 40, lalu menekan **Masukkan Keranjang**. Demo GitHub Pages menampilkan draf pesanan tanpa mengirim pesan ke penjual.
+
+Untuk memasang tema, buka [Laju-Posts.xml](Laju-Posts.xml), klik **Download raw file**, lalu ikuti [panduan pemasangan](#cara-pasang-template-di-blogger). Untuk mencoba katalog tanpa internet, simpan [demo mandiri](docs/index.html) sebagai berkas HTML.
 
 ## Fitur Utama
 
@@ -48,7 +53,7 @@ Ketentuan pembacaan data produk:
 
 - `Harga` (dalam rupiah) dan `Ukuran` wajib diisi agar produk bisa dimasukkan ke keranjang. Harga bisa ditulis tanpa pemisah (`499000`) atau dengan format `Rp499.000`. Gunakan tanda titik untuk ukuran setengah (`40.5`).
 - `Harga lama`, `Kategori`, `Warna`, dan deskripsi bersifat opsional. Jika kategori kosong, tema mengambil label postingan pertama selain `Produk`. Tulis `Lencana: Baru` jika ingin menampilkan label pada produk tanpa diskon.
-- Letakkan foto dan detail utama sebelum pemisah postingan. Sebagai alternatif, gunakan [`docs/produk.html`](docs/produk.html) untuk menghasilkan blok HTML `.laju-product` lalu tempel di mode tampilan HTML editor Blogger.
+- Letakkan foto dan detail utama sebelum pemisah postingan. Sebagai alternatif, gunakan [generator postingan produk](https://vadchil.github.io/Laju-Blogger-Template/produk.html) untuk menghasilkan blok HTML `.laju-product` lalu tempel di mode tampilan HTML editor Blogger.
 - Semua postingan yang tampil di Blogger diperlakukan sebagai item katalog. Gunakan menu **Halaman** untuk konten non-produk seperti profil toko atau panduan ukuran.
 - Produk pertama pada daftar postingan tampil otomatis sebagai slide pembuka di bagian unggulan beranda. Blog yang belum memiliki postingan tidak diisi produk fiktif.
 

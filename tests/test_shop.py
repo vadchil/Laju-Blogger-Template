@@ -158,4 +158,33 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as folder:
     page.click('form button')
     assert 'data-sizes="39,40.5"' in page.input_value('#result')
     print('OK standalone demo and generator')
+
+    # Exercise project-relative URLs with no connection to GitHub or WhatsApp.
+    project = 'https://pages.test/Laju-Blogger-Template/'
+    def serve_pages(route):
+        name = urlparse(route.request.url).path.removeprefix('/Laju-Blogger-Template/')
+        if name not in ('', 'index.html', 'produk.html'):
+            return route.fulfill(status=404, body='Not found')
+        route.fulfill(path=ROOT/'docs'/(name or 'index.html'), content_type='text/html; charset=utf-8')
+
+    page.route(project+'**', serve_pages)
+    page.goto(project)
+    assert page.locator('.card').count() == 4
+    image = page.locator('meta[property="og:image"]').get_attribute('content')
+    assert image.startswith('https://') and (ROOT/'docs/images'/Path(urlparse(image).path).name).is_file()
+    page.locator('.card h3 a').nth(1).click()
+    assert page.url == project+'?post=1' and page.title() == 'Teras Low · Laju'
+    page.click('[data-size="40"]')
+    click('add')
+    assert '639.200' in page.inner_text('.subtotal')
+    assert page.locator('a[href*="wa.me"]').count() == 0
+    click('close')
+    page.click('nav a:text("Tentang Laju")')
+    page.click('.page-text a')
+    assert page.url == project+'produk.html'
+    page.click('a.brand')
+    assert page.url == project+'index.html'
+    assert page.inner_text('#count') == '1'
+    assert not errors, errors
+    print('OK GitHub Pages subpath, product details, cart and generator navigation')
     ctx.close()
